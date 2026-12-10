@@ -5,16 +5,22 @@ sentence = input("Enter an English sentence: ")
 print("\nOriginal Sentence:")
 print(sentence)
 
-# Simple correction
-if "discuss about" in sentence.lower():
-    corrected = sentence.replace("discuss about", "discuss")
-else:
-    corrected = sentence
+corrected = sentence
+
+rules = {
+    "discuss about": "discuss",
+    "very exciting about": "very excited about",
+    "more better": "better",
+    "can able": "can"
+}
+
+for mistake, correction in rules.items():
+    corrected = corrected.replace(mistake, correction)
 
 print("\nSuggested Correction:")
 print(corrected)
 
-print("\nGrammar Tip:")
-print("In English, 'discuss' does not need 'about' after it.")
+print("\nVocabulary Tip:")
+print("Try using academic vocabulary when possible.")
 
 print("\nGreat job speaking English today!")
