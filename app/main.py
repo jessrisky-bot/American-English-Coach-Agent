@@ -1,6 +1,26 @@
 import streamlit as st
 
-st.title("🇺🇸 American English Coach Agent")
+st.set_page_config(
+    page_title="American English Coach Agent",
+    page_icon="🇺🇸",
+    layout="centered"
+)
+
+st.title("🇺🇸 Jessica's American English Coach Agent")
+
+st.markdown(
+    """
+    Welcome! Practice your American English by entering a sentence below.
+
+    The coach will provide:
+    - Grammar corrections
+    - Explanations
+    - American English suggestions
+    - Vocabulary tips
+    """
+)
+
+st.divider()
 
 sentence = st.text_area(
     "Enter an English sentence:",
@@ -18,8 +38,17 @@ if st.button("Check My English"):
         "can able": "can"
     }
 
+    corrections_count = 0
+
     for mistake, correction in rules.items():
-        corrected = corrected.replace(mistake, correction)
+        if mistake in sentence.lower():
+            corrections_count += 1
+    corrected = corrected.replace(mistake, correction)
+
+    score = max(100 - (corrections_count * 10), 60)
+
+    st.subheader("🏆 English Score")
+    st.metric("Current Score", f"{score}/100")
 
     st.subheader("✅ Grammar Correction")
     st.write(corrected)
@@ -53,4 +82,6 @@ if st.button("Check My English"):
         "using common verbs like 'look at' or 'talk about'."
     )
 
-    st.success("Great job practicing English today!")
+    st.success(
+        "🎉 Excellent effort! Daily practice is one of the fastest ways to improve spoken American English."
+    )
