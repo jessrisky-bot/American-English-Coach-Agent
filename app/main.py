@@ -90,6 +90,7 @@ if st.button("Check My English"):
 
     average_score = sum(st.session_state.scores) / len(st.session_state.scores)
 
+    st.divider()
     st.subheader("📈 Learning Progress")
 
     st.write(f"Practice Attempts: {st.session_state.attempts}")
@@ -102,12 +103,31 @@ if st.button("Check My English"):
     lifetime_average = history["Score"].mean()
     total_sessions = len(history)
 
-    st.subheader("🏆 Lifetime Statistics")
+    st.divider()
+    st.header("🏆 Lifetime Statistics")
 
-    st.write(f"Best Score Ever: {best_score}")
-    st.write(f"Lifetime Average: {lifetime_average:.1f}")
-    st.write(f"Total Practice Sessions: {total_sessions}")
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.metric("🏆 Best Score", best_score)
 
+    with col2:
+        st.metric("📈 Average", f"{lifetime_average:.1f}")
+
+    with col3:
+        st.metric("📚 Sessions", total_sessions)
+
+    st.success(
+            f"Great work! Across {total_sessions} practice sessions, "
+            f"your best score is {best_score} and your lifetime "
+            f"average is {lifetime_average:.1f}."
+    )
+
+    st.subheader("📈 Score Trend")
+
+    st.line_chart(history["Score"])
+
+    st.divider()
     st.subheader("📊 Common Mistakes")
 
     if st.session_state.mistakes:
@@ -146,6 +166,8 @@ if st.button("Check My English"):
     else:
         st.error("💪 More practice needed. Don't give up!")
 
+    
+    st.divider()
     st.subheader("✅ Grammar Correction")
     st.write(corrected)
 
