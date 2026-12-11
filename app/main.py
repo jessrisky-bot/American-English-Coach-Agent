@@ -2,6 +2,7 @@ import streamlit as st
 import csv
 import pandas as pd
 from datetime import date
+from english_coach import correct_sentence
 
 if "attempts" not in st.session_state:
     st.session_state.attempts = 0
@@ -42,28 +43,8 @@ sentence = st.text_area(
 
 if st.button("Check My English"):
 
-    corrected = sentence
-
-    rules = {
-        "discuss about": "discuss",
-        "very exciting about": "very excited about",
-        "more better": "better",
-        "can able": "can"
-    }
-
-    corrections_count = 0
-
-    for mistake, correction in rules.items():
-        if mistake in sentence.lower():
-            corrections_count += 1
-
-            if mistake not in st.session_state.mistakes:
-                st.session_state.mistakes[mistake] = 0
-
-            st.session_state.mistakes[mistake] += 1
-
-        corrected = corrected.replace(mistake, correction)
-
+    corrected, corrections_count = correct_sentence(sentence)
+           
     score = max(100 - (corrections_count * 10), 60)
     
     st.session_state.attempts += 1
@@ -131,31 +112,34 @@ if st.button("Check My English"):
     st.subheader("📊 Common Mistakes")
 
     if st.session_state.mistakes:
+
         for mistake, count in st.session_state.mistakes.items():
             st.write(f"• {mistake}: {count}")
 
-    most_common = max(
-        st.session_state.mistakes,
-        key=st.session_state.mistakes.get
-    )
+        most_common = max(
+            st.session_state.mistakes,
+            key=st.session_state.mistakes.get
+        )
 
-    advice = {
-        "very exciting about":
-            "Use 'very excited' when describing how you feel.",
-        "more better":
-            "Use 'better'. 'More better' is grammatically incorrect.",
-     "discuss about":
-        "Use 'discuss' without 'about'.",
-    "can able":
-        "Use either 'can' or 'able to', but not both together."
-    }
+        advice = {
+            "very exciting about":
+                "Use 'very excited' when describing how you feel.",
+            "more better":
+                "Use 'better'. 'More better' is grammatically incorrect.",
+            "discuss about":
+                "Use 'discuss' without 'about'.",
+            "can able":
+                "Use either 'can' or 'able to', but not both together."
+        }
 
-    st.info(
-    f"🎯 Most Frequent Mistake: {most_common}"
-    )
+        st.info(
+            f"🎯 Most Frequent Mistake: {most_common}"
+        )
 
-    if most_common in advice:
-        st.write(f"💡 Coaching Tip: {advice[most_common]}")
+        if most_common in advice:
+            st.write(
+                f"💡 Coaching Tip: {advice[most_common]}"
+         )
 
     if score >= 90:
         st.success("🌟 Excellent English! Keep it up.")
