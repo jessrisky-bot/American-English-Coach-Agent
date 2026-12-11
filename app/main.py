@@ -1,7 +1,14 @@
 import streamlit as st
+import csv
+import pandas as pd
+from datetime import date
 
 if "attempts" not in st.session_state:
     st.session_state.attempts = 0
+    
+if "mistakes" not in st.session_state:
+    st.session_state.mistakes = {}
+    
 
 if "scores" not in st.session_state:
     st.session_state.scores = []
@@ -50,12 +57,21 @@ if st.button("Check My English"):
         if mistake in sentence.lower():
             corrections_count += 1
 
+            if mistake not in st.session_state.mistakes:
+                st.session_state.mistakes[mistake] = 0
+
+            st.session_state.mistakes[mistake] += 1
+
         corrected = corrected.replace(mistake, correction)
 
     score = max(100 - (corrections_count * 10), 60)
     
     st.session_state.attempts += 1
     st.session_state.scores.append(score)
+
+    with open("data/progress.csv", "a", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow([date.today(), score]) 
 
     st.subheader("🏆 English Score")
     st.metric("Current Score", f"{score}/100")
@@ -71,7 +87,7 @@ if st.button("Check My English"):
         level = "Beginner"
 
     st.write(f"**English Level:** {level}")
-    
+
     average_score = sum(st.session_state.scores) / len(st.session_state.scores)
 
     st.subheader("📈 Learning Progress")
@@ -79,6 +95,47 @@ if st.button("Check My English"):
     st.write(f"Practice Attempts: {st.session_state.attempts}")
 
     st.write(f"Average Score: {average_score:.1f}/100")
+
+    history = pd.read_csv("data/progress.csv")
+
+    best_score = history["Score"].max()
+    lifetime_average = history["Score"].mean()
+    total_sessions = len(history)
+
+    st.subheader("🏆 Lifetime Statistics")
+
+    st.write(f"Best Score Ever: {best_score}")
+    st.write(f"Lifetime Average: {lifetime_average:.1f}")
+    st.write(f"Total Practice Sessions: {total_sessions}")
+
+    st.subheader("📊 Common Mistakes")
+
+    if st.session_state.mistakes:
+        for mistake, count in st.session_state.mistakes.items():
+            st.write(f"• {mistake}: {count}")
+
+    most_common = max(
+        st.session_state.mistakes,
+        key=st.session_state.mistakes.get
+    )
+
+    advice = {
+        "very exciting about":
+            "Use 'very excited' when describing how you feel.",
+        "more better":
+            "Use 'better'. 'More better' is grammatically incorrect.",
+     "discuss about":
+        "Use 'discuss' without 'about'.",
+    "can able":
+        "Use either 'can' or 'able to', but not both together."
+    }
+
+    st.info(
+    f"🎯 Most Frequent Mistake: {most_common}"
+    )
+
+    if most_common in advice:
+        st.write(f"💡 Coaching Tip: {advice[most_common]}")
 
     if score >= 90:
         st.success("🌟 Excellent English! Keep it up.")
