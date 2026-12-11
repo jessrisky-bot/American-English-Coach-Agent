@@ -54,6 +54,18 @@ AI-powered English coach with speech and voice interaction
 - Explanation
 - American English Version
 - Vocabulary Tip
+  
+### Version 0.6 Beta
+
+✅ Interactive UI
+✅ Grammar correction
+✅ Scoring
+✅ Progress tracking
+✅ Coaching feedback
+✅ American English suggestions
+✅ Vocabulary coaching
+✅ GitHub version control
+
 ## Author
 
 Jessica Torohama
