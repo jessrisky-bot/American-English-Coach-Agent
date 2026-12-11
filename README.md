@@ -49,6 +49,11 @@ Multiple grammar correction rules
 Streamlit web interface
 ### Version 1.0
 AI-powered English coach with speech and voice interaction
+### Build Version 0.5
+- Grammar Correction
+- Explanation
+- American English Version
+- Vocabulary Tip
 ## Author
 
 Jessica Torohama
