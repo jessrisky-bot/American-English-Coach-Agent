@@ -50,6 +50,15 @@ if st.button("Check My English"):
     st.subheader("🏆 English Score")
     st.metric("Current Score", f"{score}/100")
 
+    if score >= 90:
+        st.success("🌟 Excellent English! Keep it up.")
+    elif score >= 80:
+        st.info("👍 Good progress. You're developing strong English skills.")
+    elif score >= 70:
+        st.warning("📚 Keep practicing. You're improving steadily.")
+    else:
+        st.error("💪 More practice needed. Don't give up!")
+
     st.subheader("✅ Grammar Correction")
     st.write(corrected)
 
@@ -57,7 +66,7 @@ if st.button("Check My English"):
 
     if corrected != sentence:
         st.write(
-            "Your sentence contained one or more grammar issues. "
+            f"Your sentence contained {corrections_count} issue(s). "
             "The corrected version improves standard English usage."
         )
     else:
