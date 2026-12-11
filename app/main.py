@@ -1,26 +1,28 @@
-print("Welcome to Jessica's American English Coach!")
+import streamlit as st
 
-sentence = input("Enter an English sentence: ")
+st.title("🇺🇸 American English Coach Agent")
 
-print("\nOriginal Sentence:")
-print(sentence)
+sentence = st.text_area(
+    "Enter an English sentence:",
+    height=100
+)
 
-corrected = sentence
+if st.button("Check My English"):
 
-rules = {
-    "discuss about": "discuss",
-    "very exciting about": "very excited about",
-    "more better": "better",
-    "can able": "can"
-}
+    corrected = sentence
 
-for mistake, correction in rules.items():
-    corrected = corrected.replace(mistake, correction)
+    rules = {
+        "discuss about": "discuss",
+        "very exciting about": "very excited about",
+        "more better": "better",
+        "can able": "can"
+    }
 
-print("\nSuggested Correction:")
-print(corrected)
+    for mistake, correction in rules.items():
+        corrected = corrected.replace(mistake, correction)
 
-print("\nVocabulary Tip:")
-print("Try using academic vocabulary when possible.")
+    st.subheader("Suggested Correction")
+    st.write(corrected)
 
-print("\nGreat job speaking English today!")
+    st.subheader("Vocabulary Tip")
+    st.write("Try using academic vocabulary when possible.")
