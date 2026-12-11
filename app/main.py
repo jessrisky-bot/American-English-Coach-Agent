@@ -43,7 +43,8 @@ if st.button("Check My English"):
     for mistake, correction in rules.items():
         if mistake in sentence.lower():
             corrections_count += 1
-    corrected = corrected.replace(mistake, correction)
+
+        corrected = corrected.replace(mistake, correction)
 
     score = max(100 - (corrections_count * 10), 60)
 
