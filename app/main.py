@@ -50,6 +50,19 @@ if st.button("Check My English"):
 
     st.subheader("🏆 English Score")
     st.metric("Current Score", f"{score}/100")
+    st.progress(score / 100)
+
+    if score >= 90:
+        level = "Advanced"
+    elif score >= 80:
+        level = "Proficient"
+    elif score >= 70:
+        level = "Developing"
+    else:
+        level = "Beginner"
+
+    st.write(f"**English Level:** {level}")
+
 
     if score >= 90:
         st.success("🌟 Excellent English! Keep it up.")
