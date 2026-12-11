@@ -1,5 +1,11 @@
 import streamlit as st
 
+if "attempts" not in st.session_state:
+    st.session_state.attempts = 0
+
+if "scores" not in st.session_state:
+    st.session_state.scores = []
+
 st.set_page_config(
     page_title="American English Coach Agent",
     page_icon="🇺🇸",
@@ -47,6 +53,9 @@ if st.button("Check My English"):
         corrected = corrected.replace(mistake, correction)
 
     score = max(100 - (corrections_count * 10), 60)
+    
+    st.session_state.attempts += 1
+    st.session_state.scores.append(score)
 
     st.subheader("🏆 English Score")
     st.metric("Current Score", f"{score}/100")
@@ -62,7 +71,14 @@ if st.button("Check My English"):
         level = "Beginner"
 
     st.write(f"**English Level:** {level}")
+    
+    average_score = sum(st.session_state.scores) / len(st.session_state.scores)
 
+    st.subheader("📈 Learning Progress")
+
+    st.write(f"Practice Attempts: {st.session_state.attempts}")
+
+    st.write(f"Average Score: {average_score:.1f}/100")
 
     if score >= 90:
         st.success("🌟 Excellent English! Keep it up.")
