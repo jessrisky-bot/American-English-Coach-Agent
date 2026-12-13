@@ -1,0 +1,13 @@
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Local AI voice models
+voices/
+
+# Generated audio recordings
+*.wav
+
+# Microsoft Word temporary files
+~$*
+~WRL*.tmp
