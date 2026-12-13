@@ -3,6 +3,7 @@ import csv
 import pandas as pd
 from datetime import date
 from english_coach import correct_sentence
+from ai_coach import get_ai_feedback
 
 if "attempts" not in st.session_state:
     st.session_state.attempts = 0
@@ -111,7 +112,6 @@ if st.button("Check My English"):
     )
 
     st.subheader("📈 Score Trend")
-
     st.line_chart(history["Score"])
 
     st.divider()
@@ -193,3 +193,19 @@ if st.button("Check My English"):
     st.success(
         "🎉 Excellent effort! Daily practice is one of the fastest ways to improve spoken American English."
     )
+
+st.divider()
+
+st.subheader("🤖 AI-Powered English Coach")
+
+if st.button("Get AI Feedback"):
+    if sentence.strip():
+        with st.spinner("Your AI coach is thinking..."):
+            try:
+                feedback = get_ai_feedback(sentence)
+                st.success("AI feedback is ready!")
+                st.write(feedback)
+            except Exception as error:
+                st.error(f"Unable to get AI feedback: {error}")
+    else:
+        st.warning("Please enter an English sentence first.")
