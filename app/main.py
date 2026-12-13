@@ -4,6 +4,7 @@ import pandas as pd
 from datetime import date
 from english_coach import correct_sentence
 from ai_coach import get_ai_feedback
+from speech_recognition import transcribe_audio
 
 if "attempts" not in st.session_state:
     st.session_state.attempts = 0
@@ -221,3 +222,14 @@ audio = st.audio_input("Record your voice")
 if audio is not None:
     st.success("Your voice was recorded successfully!")
     st.audio(audio)       
+
+    if st.button("Transcribe My Speech"):
+        with st.spinner("Converting your speech to text..."):
+            try:
+                transcription = transcribe_audio(audio)
+
+                st.subheader("📝 Your Spoken Words")
+                st.write(transcription)
+
+            except Exception as error:
+                st.error(f"Speech recognition error: {error}")
