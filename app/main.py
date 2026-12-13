@@ -43,8 +43,14 @@ sentence = st.text_area(
 
 if st.button("Check My English"):
 
-    corrected, corrections_count = correct_sentence(sentence)
-           
+    corrected, corrections_count, found_mistakes = correct_sentence(sentence)
+
+    for mistake in found_mistakes:
+        if mistake not in st.session_state.mistakes:
+            st.session_state.mistakes[mistake] = 0
+
+        st.session_state.mistakes[mistake] += 1
+
     score = max(100 - (corrections_count * 10), 60)
     
     st.session_state.attempts += 1
