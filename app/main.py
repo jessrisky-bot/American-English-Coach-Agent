@@ -209,3 +209,15 @@ if st.button("Get AI Feedback"):
                 st.error(f"Unable to get AI feedback: {error}")
     else:
         st.warning("Please enter an English sentence first.")
+
+st.divider()
+
+st.subheader("🎤 Speaking Practice")
+
+st.write("Record yourself speaking English.")
+
+audio = st.audio_input("Record your voice")
+
+if audio is not None:
+    st.success("Your voice was recorded successfully!")
+    st.audio(audio)       
