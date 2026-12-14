@@ -6,6 +6,13 @@ from english_coach import correct_sentence
 from ai_coach import get_ai_feedback
 from speech_recognition import transcribe_audio
 from text_to_speech import generate_speech
+from conversation_coach import get_conversation_response
+
+if "conversation_history" not in st.session_state:
+    st.session_state.conversation_history = []
+
+if "conversation_audio" not in st.session_state:
+    st.session_state.conversation_audio = None   
 
 if "attempts" not in st.session_state:
     st.session_state.attempts = 0
@@ -253,3 +260,80 @@ if audio is not None:
 
             except Exception as error:
                 st.error(f"Speech recognition error: {error}")
+
+st.divider()
+
+st.header("💬 Conversation Practice")
+
+st.write(
+    "Practice natural American English conversations with your AI coach."
+)
+
+user_message = st.text_input(
+    "Your message to the AI Coach:"
+)
+
+st.write("Or speak your message:")
+
+conversation_recording = st.audio_input(
+    "🎤 Record Your Conversation",
+    key="conversation_microphone"
+)
+
+if conversation_recording is not None:
+    if st.button("Use My Recording"):
+        with st.spinner("Understanding your speech..."):
+            try:
+                spoken_message = transcribe_audio(conversation_recording)
+                st.session_state.spoken_message = spoken_message
+                st.success("Your speech has been transcribed!")
+                st.write(spoken_message)
+            except Exception as error:
+                st.error(f"Transcription error: {error}")
+
+for message in st.session_state.conversation_history:
+                    with st.chat_message(message["role"]):
+                        st.write(message["content"])
+
+if st.session_state.conversation_audio is not None:
+    st.subheader("🔊 Listen to Your Conversation Coach")
+    st.audio(
+        st.session_state.conversation_audio,
+        format="audio/wav"
+    )                      
+                        
+if st.button("Send Message"):
+
+    message_to_send = user_message.strip()
+
+    if not message_to_send:
+        message_to_send = st.session_state.get("spoken_message", "").strip()
+    if message_to_send:
+
+        with st.spinner("Your conversation coach is thinking..."):
+            try:
+                response = get_conversation_response(
+                    message_to_send,
+                    st.session_state.conversation_history
+                )
+
+                st.session_state.conversation_history.append({
+                    "role": "user",
+                    "content": message_to_send
+                })
+
+                st.session_state.conversation_history.append({
+                    "role": "assistant",
+                    "content": response
+                })
+
+                st.session_state.conversation_audio = generate_speech(response)
+
+                st.session_state.spoken_message = ""
+
+                st.rerun()
+
+            except Exception as error:
+                st.error(f"Conversation error: {error}")
+    else:
+        st.warning("Please enter a message first.")
