@@ -5,6 +5,7 @@ from datetime import date
 from english_coach import correct_sentence
 from ai_coach import get_ai_feedback
 from speech_recognition import transcribe_audio
+from text_to_speech import generate_speech
 
 if "attempts" not in st.session_state:
     st.session_state.attempts = 0
@@ -206,6 +207,12 @@ if st.button("Get AI Feedback"):
                 feedback = get_ai_feedback(sentence)
                 st.success("AI feedback is ready!")
                 st.write(feedback)
+
+                spoken_audio = generate_speech(feedback)
+
+                st.subheader("🔊 Listen to Your AI Coach")
+                st.audio(spoken_audio, format="audio/wav")
+
             except Exception as error:
                 st.error(f"Unable to get AI feedback: {error}")
     else:
@@ -230,6 +237,19 @@ if audio is not None:
 
                 st.subheader("📝 Your Spoken Words")
                 st.write(transcription)
+                if transcription.strip():
+                    st.subheader("🤖 AI Response")
+
+                    feedback = get_ai_feedback(transcription)
+                    st.write(feedback)
+
+                    spoken_audio = generate_speech(feedback)
+
+                    st.subheader("🔊 Listen to Your AI Coach")
+                    st.audio(spoken_audio, format="audio/wav")
+                else:
+                    st.warning("No speech was detected. Please try recording again.")
+
 
             except Exception as error:
                 st.error(f"Speech recognition error: {error}")

@@ -8,6 +8,15 @@ from piper import PiperVoice, SynthesisConfig
 BASE_DIR = Path(__file__).resolve().parent.parent
 VOICE_PATH = BASE_DIR / "voices" / "en_US-lessac-medium.onnx"
 
+import re
+
+
+def clean_text_for_speech(text):
+    text = re.sub(r"\*+", "", text)
+    text = re.sub(r"#+\s*", "", text)
+    text = re.sub(r"`+", "", text)
+
+    return text.strip()
 
 def generate_speech(text):
     voice = PiperVoice.load(str(VOICE_PATH))
@@ -21,7 +30,7 @@ def generate_speech(text):
 
     with wave.open(audio_buffer, "wb") as wav_file:
         voice.synthesize_wav(
-            text,
+            clean_text_for_speech(text),
             wav_file,
             syn_config=syn_config
         )
