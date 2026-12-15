@@ -1,11 +1,11 @@
 import ollama
 
 
-def get_ai_feedback(sentence):
+def get_ai_feedback(sentence, model="llama3.2:3b"):
     response = ollama.chat(
-        model="llama3.2:3b",
-        messages=[
-            {
+        model=model,
+            messages=[
+               {
                 "role": "system",
                 "content": (
                     "You are a careful and friendly American English coach. "

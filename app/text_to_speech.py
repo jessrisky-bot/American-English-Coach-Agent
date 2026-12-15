@@ -12,9 +12,13 @@ import re
 
 
 def clean_text_for_speech(text):
+    text = re.sub(r"\be\.g\.", "for example", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bi\.e\.", "that is", text, flags=re.IGNORECASE)
+
     text = re.sub(r"\*+", "", text)
     text = re.sub(r"#+\s*", "", text)
     text = re.sub(r"`+", "", text)
+    text = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", "", text)
 
     return text.strip()
 

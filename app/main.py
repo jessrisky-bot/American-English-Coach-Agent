@@ -8,6 +8,11 @@ from speech_recognition import transcribe_audio
 from text_to_speech import generate_speech
 from conversation_coach import get_conversation_response
 
+selected_model = st.selectbox(
+    "🤖 Choose Your AI Model",
+    ["llama3.2:3b", "qwen3:4b-instruct"]
+)
+
 if "conversation_history" not in st.session_state:
     st.session_state.conversation_history = []
 
@@ -211,7 +216,7 @@ if st.button("Get AI Feedback"):
     if sentence.strip():
         with st.spinner("Your AI coach is thinking..."):
             try:
-                feedback = get_ai_feedback(sentence)
+                feedback = get_ai_feedback(sentence, model=selected_model)
                 st.success("AI feedback is ready!")
                 st.write(feedback)
 
@@ -319,7 +324,8 @@ if send_button_clicked or send_voice_clicked:
             try:
                 response = get_conversation_response(
                     message_to_send,
-                    st.session_state.conversation_history
+                    st.session_state.conversation_history,
+                    model=selected_model
                 )
 
                 st.session_state.conversation_history.append({

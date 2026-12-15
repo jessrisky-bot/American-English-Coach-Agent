@@ -1,7 +1,11 @@
 import ollama
 
 
-def get_conversation_response(user_message, conversation_history=None):
+def get_conversation_response(
+    user_message,
+    conversation_history=None,
+    model="llama3.2:3b"
+):
     if conversation_history is None:
         conversation_history = []
 
@@ -15,7 +19,8 @@ def get_conversation_response(user_message, conversation_history=None):
             "Before identifying an error, check whether the sentence already contains "
             "a subject, a verb, and a complete grammatical structure. "
             "Never claim that a word is missing when it is already present. "
-            "Do not suggest an identical sentence as a grammar correction. "
+        "Do not suggest an identical sentence as a grammar correction. "
+
             "If the sentence is correct, do not invent mistakes or unnecessary corrections. "
             "If there is a genuine grammar mistake, briefly provide the corrected sentence "
             "and explain the specific grammar rule accurately. "
@@ -37,7 +42,7 @@ def get_conversation_response(user_message, conversation_history=None):
     })
 
     response = ollama.chat(
-        model="llama3.2:3b",
+        model=model,
         messages=messages
     )
 
