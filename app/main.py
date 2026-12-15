@@ -281,11 +281,13 @@ conversation_recording = st.audio_input(
 )
 
 if conversation_recording is not None:
-    if st.button("Use My Recording"):
+    if st.button("🎤 Speak to My Coach"):
+
         with st.spinner("Understanding your speech..."):
             try:
                 spoken_message = transcribe_audio(conversation_recording)
                 st.session_state.spoken_message = spoken_message
+                st.session_state.send_spoken_message = bool(spoken_message.strip())
                 st.success("Your speech has been transcribed!")
                 st.write(spoken_message)
             except Exception as error:
@@ -302,14 +304,17 @@ if st.session_state.conversation_audio is not None:
         format="audio/wav"
     )                      
                         
-if st.button("Send Message"):
+send_button_clicked = st.button("Send Message")
 
-    message_to_send = user_message.strip()
+send_voice_clicked = st.session_state.get("send_spoken_message", False)
 
-    if not message_to_send:
+if send_button_clicked or send_voice_clicked:
+    if send_voice_clicked:
         message_to_send = st.session_state.get("spoken_message", "").strip()
-    if message_to_send:
+    else:
+        message_to_send = user_message.strip()
 
+    if message_to_send:
         with st.spinner("Your conversation coach is thinking..."):
             try:
                 response = get_conversation_response(
@@ -330,6 +335,7 @@ if st.button("Send Message"):
                 st.session_state.conversation_audio = generate_speech(response)
 
                 st.session_state.spoken_message = ""
+                st.session_state.send_spoken_message = False
 
                 st.rerun()
 
