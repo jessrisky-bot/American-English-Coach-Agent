@@ -12,11 +12,26 @@ import ollama
 MODELS = ["llama3.2:3b", "qwen3:4b-instruct"]
 
 TEST_SENTENCES = [
-    ("Today, I taught my students financial accounting.", "Correct"),
-    ("My students was very happy yesterday.", "My students were very happy yesterday."),
-    ("I explained the statement of cash flows to my students.", "Correct"),
-    ("I am looking forward to meet you.", "I am looking forward to meeting you."),
-    ("I have been teaching accounting for ten years.", "Correct"),
+    ('Today, I taught my students financial accounting.', 'Correct'),
+    ('My students was very happy yesterday.', 'My students were very happy yesterday.'),
+    ('She teach accounting every semester.', 'She teaches accounting every semester.'),
+    ('The financial statements shows a profit.', 'The financial statements show a profit.'),
+    ('Each student have a calculator.', 'Each student has a calculator.'),
+    ('I am looking forward to meet you.', 'I am looking forward to meeting you.'),
+    ('I have been teaching accounting for ten years.', 'Correct'),
+    ('Yesterday, I go to the university.', 'Yesterday, I went to the university.'),
+    ('I have submitted the report last night.', 'I submitted the report last night.'),
+    ('By the time class started, the students had completed the quiz.', 'Correct'),
+    ('She is an accountant at the university.', 'Correct'),
+    ('He is a honest student.', 'He is an honest student.'),
+    ('We discussed about the budget yesterday.', 'We discussed the budget yesterday.'),
+    ('I am responsible of preparing the accounts.', 'I am responsible for preparing the accounts.'),
+    ('Please send me the report by Friday.', 'Correct'),
+    ('I explained the statement of cash flows to my students.', 'Correct'),
+    ('The trial balance lists debit and credit balances.', 'Correct'),
+    ('Depreciation expense is recorded in the income statement.', 'Correct'),
+    ('I appreciate your prompt response.', 'Correct'),
+    ('Could you please clarify the assignment instructions?', 'Correct'),
 ]
 
 SYSTEM_PROMPT = (
